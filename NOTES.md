@@ -1,7 +1,7 @@
-Broke: min_years read the LAST number ("0-2" -> 2, "1-3" -> 3), hiding freshers; city aliases and dedupe were case-sensitive.
-Changed: min_years takes the first number; normalize_city lowercases before alias lookup; dedupe key is case/whitespace-insensitive and uses the normalized city.
-Added: search() in feed.py (city + title filter, newest first) and Flask GET /jobs?city=&q= in app.py; 5 extra tests in tests/test_search.py.
-Result: 3 original tests + my 5 pass; 325 posts -> 231 after dedupe -> 164 fresher posts.
-Not done / unsure: duplicates often differ in posted_on and experience (54 of 72 groups); I keep the first one seen, not the newest, so a fresher post can be dropped in favour of a senior duplicate.
-Not done: the frontend track; no pagination or fuzzy search; q matches title only, not company.
-Threw away: deduping on URL, because tracking params make it unreliable.
+I used Claude for this. My prompt was minimal: I uploaded the starter zip and asked it to fix the failing tests and build on top of it. Claude read the repo, fixed the bugs and wrote the search function and a Flask endpoint. I did not write the code myself.
+
+What I did: I ran the starter repo and confirmed the 3 failing tests. I then ran the fixed version locally and checked that all 8 tests pass and that /jobs?city=Pune&q=analyst returns the expected result. I hit two small problems along the way: pytest couldn't find the jobfeed module (it worked with python -m pytest), and I got a 404 because I opened / instead of /jobs.
+
+What I did not do: I only did the backend track, not the frontend page. I also did not resolve how duplicates are handled: the same job is sometimes listed twice with different dates or experience requirements, and the code keeps the first one it sees, so a fresher post can be dropped. I know about this limitation but did not fix it.
+
+Total time was about 30 minutes, most of it with AI doing the coding and me running and checking it.
